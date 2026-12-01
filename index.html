@@ -124,6 +124,10 @@ h2.title{font:500 clamp(32px,5vw,48px)/1.1 var(--pf)}
 .past .pd{font:400 28px/1.1 var(--pi);color:var(--vin);margin-top:4px}
 .past h3{font:500 clamp(24px,3.4vw,32px)/1.15 var(--pf);margin-top:6px}
 .past p.t{margin-top:8px;max-width:620px}
+.past .pv{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:30px;align-items:start}
+.past .pv figure{margin:0}
+.past .pv video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#531F28;display:block;box-shadow:0 10px 30px rgba(83,31,40,.25)}
+@media (max-width:760px){.past .pv{grid-template-columns:1fr}.past .pv figure{width:min(100%,280px);margin:0 auto}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:22px}
 .gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
 .gal-empty{margin-top:22px;border:2px dashed var(--poud);border-radius:20px;padding:22px;font-size:15px;color:var(--vin)}
@@ -256,6 +260,7 @@ footer p{font-size:14px}
         <li class="hide-m"><a class="link" href="#rendez-vous">Rendez-vous</a></li>
         <li class="hide-m"><a class="link" href="#comment">Comment ça marche</a></li>
         <li class="hide-m"><a class="link" href="#/notre-histoire">Notre histoire</a></li>
+        <li class="hide-m"><a class="link" href="#moments">Retour en images</a></li>
         <li class="hide-m"><a class="link" href="#communaute">Communauté</a></li>
         <li><a class="btn btn-light" href="#rendez-vous">Réserver</a></li>
       </ul>
@@ -441,7 +446,8 @@ var EVENTS = [
 var MOMENTS = [
   { id:'raclette', date:'Dimanche 29 novembre 2026', time:'18 h 15 – 21 h', name:'Raclette Party', who:'Sista’hood',
     desc:'Une soirée raclette et jeux, entre femmes, au restaurant BANGERS. Organisée par Sista’hood, en collaboration avec BANGERS.',
-    photos:[] }
+    video:'video/retour-sistahood.mp4', poster:'video/retour-sistahood.jpg',
+    photos:[{src:'img/raclette-1.jpg', alt:'La grande table raclette au restaurant BANGERS'}, {src:'img/raclette-2.jpg', alt:'Les invitées autour de la raclette, sous le néon Trust me it’s Bangers'}, {src:'img/raclette-3.jpg', alt:'Le restaurant BANGERS pendant la soirée raclette'}] }
 ];
 var COMMUNITY = { url: 'https://chat.whatsapp.com/Ko5VVZHOR3kGyXXB7emGWw' };
 var SOCIALS = [
@@ -455,6 +461,7 @@ var SOCIALS = [
   function find(slug) { for (var i = 0; i < EVENTS.length; i++) { if (EVENTS[i].slug === slug && !EVENTS[i].soon) { return EVENTS[i]; } } return null; }
   function isPast(ev) { return !!(ev.end && Date.now() > new Date(ev.end).getTime()); }
   function safeImg(p) { return /^img\/[A-Za-z0-9._-]+$/.test(p || '') ? p : ''; }
+  function safeVid(p) { return /^video\/[A-Za-z0-9._-]+$/.test(p || '') ? p : ''; }
   function gallery(photos, emptyText) {
     var imgs = (photos || []).map(function (p) { var s = safeImg(p.src); return s ? '<img src="' + s + '" alt="' + esc(p.alt || 'Photo BANGIRLS by BANGERS') + '" loading="lazy">' : ''; }).join('');
     if (imgs) { return '<div class="gal">' + imgs + '</div>'; }
@@ -487,8 +494,9 @@ var SOCIALS = [
   /* moments passés (bas de la page d'accueil) */
   document.getElementById('moments-list').innerHTML = MOMENTS.map(function (m) {
     return '<article class="past"><p class="label" style="color:var(--vin)">' + m.date + (m.time ? ' · ' + m.time : '') + '</p>' +
-      '<h3>' + m.name + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
-      '<p class="t">' + m.desc + '</p>' +
+      '<div class="' + (m.video ? 'pv' : '') + '"><div><h3>' + m.name + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
+      '<p class="t">' + m.desc + '</p></div>' +
+      (m.video && safeVid(m.video) ? '<figure><video controls playsinline preload="metadata"' + (safeVid(m.poster || '') ? ' poster="' + safeVid(m.poster) + '"' : '') + ' aria-label="Retour en images : ' + esc(m.name) + '"><source src="' + safeVid(m.video) + '" type="video/mp4"></video></figure>' : '') + '</div>' +
       gallery(m.photos, 'Les photos de la soirée arrivent bientôt.') + '</article>';
   }).join('');
 

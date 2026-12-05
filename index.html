@@ -276,8 +276,7 @@ footer p{font-size:14px}
       <h1 style="margin-top:24px">Les rendez-vous<br>du dimanche<span class="accent">entre filles</span></h1>
       <p class="lead">Brunchs, ateliers créatifs, karaoké, DJ sets, soirées à thème et rencontres : des moments variés entre femmes, pour se retrouver, partager et s’amuser. Choisis le tien, réserve et paie en ligne.</p>
       <div class="cta">
-        <a class="btn btn-light" href="#/6-decembre">Réserver le brunch du 6 décembre</a>
-        <a class="btn btn-ghost" href="#rendez-vous">Voir tous les rendez-vous</a>
+        <a class="btn btn-light" href="#rendez-vous">Voir tous les rendez-vous</a>
       </div>
     </div>
   </div>
@@ -412,7 +411,7 @@ var PLACE = { name: 'Restaurant BANGERS', address: '2/4 Place Maurice de Fontena
 var CONTACT = { insta: '@bangirlsbyb', email: 'bangersbyb@gmail.com' };
 var BRUNCH_INC = ['Une boisson chaude', 'Un plat salé', 'Un plat sucré', 'Une animation'];
 var EVENTS = [
-  { id:'rnb', slug:'6-decembre', day:'6', mon:'décembre', long:'Dimanche 6 décembre 2026', time:'13 h – 17 h', end:'2026-12-06T17:00:00+01:00', theme:'Y2K Girls', filmed:true, mood:true, cardImg:'img/save-the-date.jpg', photos:[], kind:'Brunch', name:'R&amp;B Nostalgia Brunch', who:'Assia',
+  { id:'rnb', slug:'6-decembre', day:'6', mon:'décembre', long:'Dimanche 6 décembre 2026', time:'13 h – 17 h', end:'2026-12-06T17:00:00+01:00', closed:true, theme:'Y2K Girls', filmed:true, mood:true, cardImg:'img/save-the-date.jpg', photos:[], kind:'Brunch', name:'R&amp;B Nostalgia Brunch', who:'Assia',
     title:'R&amp;B Nostalgia <span class="x">x</span> Assia', label:'Collaboration BANGIRLS x Assia · Brunch', sub:'Blind Test Brunch',
     desc:'Brunch gourmand, DJ et blind test musical.',
     about:['Et si on mêlait gourmandise, musique et bonne humeur autour d’un brunch ?',
@@ -477,14 +476,14 @@ var SOCIALS = [
   var html = '';
   EVENTS.forEach(function (ev) {
     var past = isPast(ev);
-    html += '<article class="ev' + (ev.first ? ' first' : '') + (ev.cardImg ? ' has-img' : '') + (ev.tba ? ' tba' : '') + '">' +
+    html += '<article class="ev' + (ev.first ? ' first' : '') + ((ev.cardImg && !ev.closed) ? ' has-img' : '') + (ev.tba ? ' tba' : '') + '">' +
       '<div class="when"><span class="day">' + ev.day + '</span><span class="mon">' + ev.mon + '</span></div>' +
       '<div><p class="label" style="color:' + (ev.first ? 'var(--poud)' : 'var(--vin)') + '">Dimanche' + (ev.time ? ' · ' + ev.time : '') + ' · ' + ev.kind + '</p>' +
       '<h3 style="margin-top:6px">' + (ev.soon ? ev.name : '<a href="#/' + ev.slug + '">' + ev.name + '</a>') + '</h3>' +
       '<p class="who">' + (ev.whoLine || (ev.who ? 'avec ' + ev.who : 'invitée à annoncer')) + '</p>' +
       '<p class="desc">' + ev.desc + '</p>' +
-      (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">Surprise ✦ réservations bientôt</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
-      (ev.cardImg ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="Save the date : Bangirls x Assia, R&amp;B Nostalgia Brunch Party, dimanche 6 décembre de 13 h à 17 h" loading="lazy"></a></figure>' : '') +
+      (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">Surprise ✦ réservations bientôt</span></div>' : (ev.closed && !past) ? '<div class="row"><span class="btn off" style="opacity:1;color:#FAF3EC;border-color:rgba(250,243,236,.55)">Clôturé</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
+      ((ev.cardImg && !ev.closed) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="Save the date : Bangirls x Assia, R&amp;B Nostalgia Brunch Party, dimanche 6 décembre de 13 h à 17 h" loading="lazy"></a></figure>' : '') +
       '</article>';
   });
   document.getElementById('events').innerHTML = html;
@@ -681,6 +680,8 @@ var SOCIALS = [
     var photos = past ? '<h2>Les photos</h2>' + gallery(ev.photos, 'Les photos de cet événement arrivent bientôt.') : '';
     var booking = (ev.mystery && !past)
       ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr><span class="btn off block" aria-disabled="true">Réservations bientôt</span><p class="fine">Le nom de l’invitée et l’ouverture des réservations seront dévoilés très bientôt. Rejoins la communauté pour être prévenue en premier.</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>'
+      : (ev.closed && !past)
+      ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Rendez-vous clôturé</small></div><hr><span class="btn off block" aria-disabled="true">Clôturé</span><p class="fine">Les réservations pour ce rendez-vous sont clôturées. Rejoins la communauté pour être prévenue des prochains rendez-vous.</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><a class="btn btn-dark block" href="#rendez-vous" style="margin-top:10px">Voir les prochains rendez-vous</a></aside>'
       : past
       ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Événement terminé</small></div><p>Merci à toutes celles qui étaient là !</p><a class="btn btn-dark block" href="#rendez-vous">Voir les prochains rendez-vous</a></aside>'
       : '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr>' +
@@ -702,7 +703,7 @@ var SOCIALS = [
       '<div><dt>Lieu</dt><dd>' + PLACE.name + '<br>' + PLACE.address + '<br><a href="' + mapUrl + '" target="_blank" rel="noopener">Voir sur la carte</a></dd></div>' +
       priceRow + '</dl>' +
       photos +
-      '<h2>' + (past ? 'Rendez-vous suivants' : ev.mystery ? 'Bientôt dévoilé' : 'Réserver ma place') + '</h2>' + booking + notes +
+      '<h2>' + (past ? 'Rendez-vous suivants' : ev.closed ? 'Réservations clôturées' : ev.mystery ? 'Bientôt dévoilé' : 'Réserver ma place') + '</h2>' + booking + notes +
       '</div></div><div class="others"><p class="label" style="color:var(--vin)">Les autres rendez-vous</p><div class="chips">' + others + '</div></div></div>';
   }
 

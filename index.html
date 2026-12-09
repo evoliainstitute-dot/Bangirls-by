@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BANGIRLS by BANGERS</title>
-<meta name="description" content="BANGIRLS by BANGERS : brunchs, ateliers créatifs, karaoké, DJ sets, soirées à thème et rencontres entre femmes. Prochain rendez-vous le dimanche 27 décembre 2026, au restaurant BANGERS, Paris 12.">
+<meta name="description" content="BANGIRLS by BANGERS : brunchs, ateliers créatifs, karaoké, DJ sets, soirées à thème et rencontres entre femmes. Prochains rendez-vous les dimanches 20 et 27 décembre 2026, au restaurant BANGERS, Paris 12.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,900;1,500&display=swap" rel="stylesheet">
@@ -285,8 +285,8 @@ footer p{font-size:14px}
   <section id="rendez-vous">
     <div class="wrap">
       <p class="label" style="color:var(--vin)">Au programme</p>
-      <h2 class="title" style="margin-top:10px">Le prochain rendez-vous</h2>
-      <p class="lead2">Un brunch entre filles avec une invitée surprise. Rejoins la communauté pour être prévenue en premier.</p>
+      <h2 class="title" style="margin-top:10px">Les prochains rendez-vous</h2>
+      <p class="lead2">Des brunchs entre filles, en collaboration avec des créatrices de contenu. Rejoins la communauté pour être prévenue en premier.</p>
       <div class="events" id="events"></div>
     </div>
   </section>
@@ -411,6 +411,24 @@ var PLACE = { name: 'Restaurant BANGERS', address: '2/4 Place Maurice de Fontena
 var CONTACT = { insta: '@bangirlsbyb', email: 'bangersbyb@gmail.com' };
 var BRUNCH_INC = ['Une boisson chaude', 'Un plat salé', 'Un plat sucré', 'Une animation'];
 var EVENTS = [
+  { id:'onair', slug:'20-decembre', day:'20', mon:'décembre', long:'Dimanche 20 décembre 2026', time:'13 h – 16 h', end:'2026-12-20T16:00:00+01:00', photos:[], kind:'Brunch', name:'Culture On Air', who:'Nara', mystery:true, capacity:'20 participantes',
+    cardNote:'Réservations bientôt',
+    bookTitle:'Bientôt à l’antenne…',
+    bookNote:'Prête à entrer sur le plateau de CULTURE ON AIR ? Rejoins la communauté pour être informée en avant-première de l’ouverture des réservations et ne pas manquer le premier épisode.',
+    title:'CULTURE ON AIR <span class="x">×</span> Nara', label:'Collaboration BANGIRLS × Nara · Brunch', sub:'BANGIRLS × NARA',
+    desc:'Brunch, quiz, blind tests et challenges : le restaurant devient un plateau télé.',
+    about:['Et si, le temps d’un brunch, tu devenais candidate d’une émission de télévision où la culture, le divertissement et les rencontres sont à l’honneur ?',
+      'Le dimanche 20 décembre, BANGIRLS s’associe à Nara, créatrice de contenu passionnée de culture et de storytelling, pour vous proposer CULTURE ON AIR, une expérience immersive inspirée des émissions télévisées et des chaînes musicales des années 2000.',
+      'Pour cette édition spéciale, le restaurant BANGERS se transforme en véritable plateau de jeu, où les participantes s’affronteront en équipes à travers différentes épreuves mêlant culture générale, cultures africaines et internationales, musique, cinéma, histoire, mode et pop culture.',
+      'L’objectif ? Apprendre en s’amusant, tester ses connaissances, découvrir de nouvelles références culturelles et créer des liens dans une ambiance conviviale et festive.',
+      'Pas besoin d’être une experte en culture générale pour participer ! Ici, la curiosité, l’esprit d’équipe et la bonne humeur sont les maîtres-mots.',
+      'Que tu viennes seule ou accompagnée, tu trouveras ta place au sein de ton équipe. C’est aussi l’occasion de rencontrer de nouvelles personnes, de partager tes références et de vivre une expérience originale entre filles.',
+      '<b>20 filles, 4 équipes, 1 émission.</b>',
+      'Un brunch, des challenges, des fous rires et des découvertes culturelles : tous les ingrédients sont réunis pour passer un dimanche pas comme les autres !'],
+    collabText:'Retrouve Nara sur Instagram : <a href="https://www.instagram.com/tsnara/" target="_blank" rel="noopener">@TSNARA</a>',
+    inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
+    outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
+    price:'' },
   { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Brunch', who:'', mystery:true, whoLine:'avec une invitée surprise',
     title:'Girls Talk Brunch', label:'Invitée surprise · Brunch', sub:'Le nom sera dévoilé bientôt ✦',
     desc:'Brunch, échanges et témoignages avec une invitée surprise.',
@@ -465,7 +483,7 @@ var SOCIALS = [
       '<h3 style="margin-top:6px">' + (ev.soon ? ev.name : '<a href="#/' + ev.slug + '">' + ev.name + '</a>') + '</h3>' +
       '<p class="who">' + (ev.whoLine || (ev.who ? 'avec ' + ev.who : 'invitée à annoncer')) + '</p>' +
       '<p class="desc">' + ev.desc + '</p>' +
-      (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">Surprise ✦ réservations bientôt</span></div>' : (ev.closed && !past) ? '<div class="row"><span class="btn off" style="opacity:1;color:#FAF3EC;border-color:rgba(250,243,236,.55)">Clôturé</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
+      (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">' + (ev.cardNote || 'Surprise ✦ réservations bientôt') + '</span></div>' : (ev.closed && !past) ? '<div class="row"><span class="btn off" style="opacity:1;color:#FAF3EC;border-color:rgba(250,243,236,.55)">Clôturé</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
       ((ev.cardImg && !ev.closed) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="Save the date : Bangirls x Assia, R&amp;B Nostalgia Brunch Party, dimanche 6 décembre de 13 h à 17 h" loading="lazy"></a></figure>' : '') +
       '</article>';
   });
@@ -656,13 +674,14 @@ var SOCIALS = [
     var inc = ev.inc.map(function (t) { return '<li>' + check + t + '</li>'; }).join('');
     var infoTime = ev.time ? '<div><dt>Horaires</dt><dd>' + ev.time + '</dd></div>' : '';
     var infoTheme = ev.theme ? '<div><dt>Thème</dt><dd>' + ev.theme + '</dd></div>' : '';
+    var capRow = ev.capacity ? '<div><dt>Capacité</dt><dd>' + ev.capacity + '</dd></div>' : '';
     var priceRow = ev.price ? '<div><dt>Tarif</dt><dd>' + ev.price + ' par personne</dd></div>' : '';
     var tarifBlock = ev.price ? '<div class="tarif">' + ev.price + ' <span>par personne</span></div>' : '';
     var bookList = ev.about instanceof Array ? '' : '<ul>' + ev.inc.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     var collab = ev.who ? '<h2>Une collaboration</h2><div class="collab"><div class="cl-row"><span class="lg" aria-label="BANGIRLS by BANGERS"><b aria-hidden="true">bangirls<i>.</i></b><span class="by" aria-hidden="true">by Bangers</span></span><span class="cl-x" aria-hidden="true">×</span><span class="cl-name">' + ev.who + '</span></div>' + (ev.collabText ? '<p class="cl-t">' + ev.collabText + '</p>' : '') + '</div>' : '';
     var photos = past ? '<h2>Les photos</h2>' + gallery(ev.photos, 'Les photos de cet événement arrivent bientôt.') : '';
     var booking = (ev.mystery && !past)
-      ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr><span class="btn off block" aria-disabled="true">Réservations bientôt</span><p class="fine">Le nom de l’invitée et l’ouverture des réservations seront dévoilés très bientôt. Rejoins la communauté pour être prévenue en premier.</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>'
+      ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr><span class="btn off block" aria-disabled="true">Réservations bientôt</span><p class="fine">' + (ev.bookNote || 'Le nom de l’invitée et l’ouverture des réservations seront dévoilés très bientôt. Rejoins la communauté pour être prévenue en premier.') + '</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>'
       : (ev.closed && !past)
       ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Rendez-vous clôturé</small></div><hr><span class="btn off block" aria-disabled="true">Clôturé</span><p class="fine">Les réservations pour ce rendez-vous sont clôturées. Rejoins la communauté pour être prévenue des prochains rendez-vous.</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><a class="btn btn-dark block" href="#rendez-vous" style="margin-top:10px">Voir les prochains rendez-vous</a></aside>'
       : past
@@ -684,9 +703,9 @@ var SOCIALS = [
       '<h2>Infos pratiques</h2><dl class="info" style="margin:0">' +
       '<div><dt>Date</dt><dd>' + ev.long + '</dd></div>' + infoTime + infoTheme +
       '<div><dt>Lieu</dt><dd>' + PLACE.name + '<br>' + PLACE.address + '<br><a href="' + mapUrl + '" target="_blank" rel="noopener">Voir sur la carte</a></dd></div>' +
-      priceRow + '</dl>' +
+      priceRow + capRow + '</dl>' +
       photos +
-      '<h2>' + (past ? 'Rendez-vous suivants' : ev.closed ? 'Réservations clôturées' : ev.mystery ? 'Bientôt dévoilé' : 'Réserver ma place') + '</h2>' + booking + notes +
+      '<h2>' + (past ? 'Rendez-vous suivants' : ev.closed ? 'Réservations clôturées' : ev.mystery ? (ev.bookTitle || 'Bientôt dévoilé') : 'Réserver ma place') + '</h2>' + booking + notes +
       '</div></div><div class="others"><p class="label" style="color:var(--vin)">Les autres rendez-vous</p><div class="chips">' + others + '</div></div></div>';
   }
 

@@ -429,7 +429,17 @@ var EVENTS = [
     inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
     outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
     price:'30 €',
-    mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission' } },
+    mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
+      tiles:[
+        ['a','cult-magazines.jpg','Mains aux bijoux et manucures sur de vieux magazines posés sur une table'],
+        ['c','cult-cassettes.jpg','Mur de cassettes audio colorées éclairées au néon'],
+        ['e','cult-ipods.jpg','Baladeurs MP3 géantes colorés alignés contre un mur de posters'],
+        ['b','cult-sounds.jpg','Une femme épingle des notes sur une carte de l’Afrique : Sounds from home'],
+        ['d','cult-wmp.jpg','Capture d’un lecteur multimédia des années 2000'],
+        ['g','mood-flatlay.jpg','Flat lay années 2000 : appareil photo, flip phone, CD et magazine'],
+        ['h','mood-easter.jpg','Table de brunch gourmande : viennoiseries, burrata, jus d’orange'],
+        ['f','mood-brunch.jpg','Brunch : gaufre, œufs, avocat et matcha']
+      ] } },
   { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Brunch', who:'', mystery:true, whoLine:'avec une invitée surprise',
     title:'Girls Talk Brunch', label:'Invitée surprise · Brunch', sub:'Le nom sera dévoilé bientôt ✦',
     desc:'Brunch, échanges et témoignages avec une invitée surprise.',
@@ -647,7 +657,7 @@ var SOCIALS = [
   }
   function moodHtml(ev) {
     var C = (ev && ev.moodCfg) || null;
-    var T = [
+    var T = (C && C.tiles) || [
       ['a','mood-flatlay.jpg','Flat lay années 2000 : appareil photo, flip phone rose, CD R&B et magazine'],
       ['c','mood-collage.jpg','Collage Pinterest Y2K : paillettes, CD, lunettes et flip phones'],
       ['e','mood-easter.jpg','Table de brunch gourmande : viennoiseries, burrata, jus d’orange'],

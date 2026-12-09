@@ -412,7 +412,7 @@ var CONTACT = { insta: '@bangirlsbyb', email: 'bangersbyb@gmail.com' };
 var BRUNCH_INC = ['Une boisson chaude', 'Un plat salé', 'Un plat sucré', 'Une animation'];
 var EVENTS = [
   { id:'onair', slug:'20-decembre', day:'20', mon:'décembre', long:'Dimanche 20 décembre 2026', time:'13 h – 16 h', end:'2026-12-20T16:00:00+01:00', photos:[], kind:'Brunch', name:'Culture On Air', who:'Nara', mystery:true, capacity:'20 participantes',
-    cardNote:'Réservations bientôt',
+    cardNote:'Réservations bientôt · 30 € par personne',
     bookTitle:'Bientôt à l’antenne…',
     bookNote:'Prête à entrer sur le plateau de CULTURE ON AIR ? Rejoins la communauté pour être informée en avant-première de l’ouverture des réservations et ne pas manquer le premier épisode.',
     title:'CULTURE ON AIR <span class="x">×</span> Nara', label:'Collaboration BANGIRLS × Nara · Brunch', sub:'BANGIRLS × NARA',
@@ -425,10 +425,11 @@ var EVENTS = [
       'Que tu viennes seule ou accompagnée, tu trouveras ta place au sein de ton équipe. C’est aussi l’occasion de rencontrer de nouvelles personnes, de partager tes références et de vivre une expérience originale entre filles.',
       '<b>20 filles, 4 équipes, 1 émission.</b>',
       'Un brunch, des challenges, des fous rires et des découvertes culturelles : tous les ingrédients sont réunis pour passer un dimanche pas comme les autres !'],
-    collabText:'Retrouve Nara sur Instagram : <a href="https://www.instagram.com/tsnara/" target="_blank" rel="noopener">@TSNARA</a>',
+    collabText:'Retrouve Nara sur Instagram : <a href="https://www.instagram.com/ts_naaraa/" target="_blank" rel="noopener">@Ts_naaraa</a>',
     inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
     outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
-    price:'' },
+    price:'30 €',
+    mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission' } },
   { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Brunch', who:'', mystery:true, whoLine:'avec une invitée surprise',
     title:'Girls Talk Brunch', label:'Invitée surprise · Brunch', sub:'Le nom sera dévoilé bientôt ✦',
     desc:'Brunch, échanges et témoignages avec une invitée surprise.',
@@ -644,7 +645,8 @@ var SOCIALS = [
         .catch(function () { fail('L\'envoi a échoué. Vérifie ta connexion et réessaie.'); });
     });
   }
-  function moodHtml() {
+  function moodHtml(ev) {
+    var C = (ev && ev.moodCfg) || null;
     var T = [
       ['a','mood-flatlay.jpg','Flat lay années 2000 : appareil photo, flip phone rose, CD R&B et magazine'],
       ['c','mood-collage.jpg','Collage Pinterest Y2K : paillettes, CD, lunettes et flip phones'],
@@ -657,11 +659,11 @@ var SOCIALS = [
     ];
     var tiles = T.map(function (t) { return '<figure class="mt mt-' + t[0] + '"><img src="img/' + t[1] + '" alt="' + esc(t[2]) + '" loading="lazy"></figure>'; }).join('');
     return '<section class="mood" aria-label="Le mood du brunch"><div class="wrap">' +
-      '<p class="label" style="color:var(--vin)">Le mood de la journée</p>' +
-      '<h2 class="mh">Y2K Girls <span>only</span></h2>' +
-      '<p class="mi">Rose bonbon, paillettes, flip phones et CD gravés : sors ta plus belle tenue des années 2000 !</p>' +
+      '<p class="label" style="color:var(--vin)">' + (C ? C.label : 'Le mood de la journée') + '</p>' +
+      '<h2 class="mh">' + (C ? C.head : 'Y2K Girls <span>only</span>') + '</h2>' +
+      '<p class="mi">' + (C ? C.intro : 'Rose bonbon, paillettes, flip phones et CD gravés : sors ta plus belle tenue des années 2000 !') + '</p>' +
       '<div class="board">' + tiles +
-      '<span class="st st1">2000s R&amp;B ♡</span><span class="st st2">Pink vibes ✦</span><span class="st st3">Brunch · Blind test · DJ</span>' +
+      '<span class="st st1">' + (C ? C.st1 : '2000s R&amp;B ♡') + '</span><span class="st st2">' + (C ? C.st2 : 'Pink vibes ✦') + '</span><span class="st st3">' + (C ? C.st3 : 'Brunch · Blind test · DJ') + '</span>' +
       '</div></div></section>';
   }
   function detail(ev) {
@@ -688,7 +690,7 @@ var SOCIALS = [
       ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Événement terminé</small></div><p>Merci à toutes celles qui étaient là !</p><a class="btn btn-dark block" href="#rendez-vous">Voir les prochains rendez-vous</a></aside>'
       : '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr>' +
         tarifBlock + bookList + reserve(ev) + '<hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>';
-    var mood = ev.mood ? moodHtml() : '';
+    var mood = ev.mood ? moodHtml(ev) : '';
     var notes = '<div class="notes">' +
       (ev.filmed ? '<p>Cet événement est filmé. N\'hésitez pas à nous notifier si vous ne souhaitez pas apparaître : ' + CONTACT.insta + ' sur Instagram ou ' + CONTACT.email + '.</p>' : '') +
       '<p>Annulation possible jusqu\'à 48 h avant l\'événement. Passé ce délai, aucun remboursement.</p></div>';

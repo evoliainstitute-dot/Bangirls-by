@@ -52,7 +52,7 @@ header.top{background:var(--bord);color:var(--cpeche)}
 
 /* hero accueil : photo « DJ We Wanna Party » en fond */
 .hero{position:relative;background:var(--bord);color:var(--cpeche);padding:32px 0 96px;overflow:hidden;isolation:isolate}
-.hero .bgimg{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#531F28 0,#531F28 46%,rgba(83,31,40,.4) 58%,rgba(83,31,40,.05) 100%),url('img/party.jpg') 100% 30%/auto 140% no-repeat,var(--bord)}
+.hero .bgimg{position:absolute;inset:0;z-index:-1;background:url('img/on-air-hero.jpg') 100% 50%/auto 100% no-repeat,var(--bord)}
 .hero .inner{position:relative}
 .hero h1{font:900 clamp(40px,8.4vw,88px)/.96 var(--pf);text-transform:uppercase;letter-spacing:-.01em}
 .hero .accent{display:block;font:400 clamp(52px,10vw,112px)/1 var(--pi);color:var(--peche);margin:-4px 0 0 clamp(0px,14vw,200px);text-transform:none;letter-spacing:0}
@@ -141,6 +141,9 @@ h2.title{font:500 clamp(32px,5vw,48px)/1.1 var(--pf)}
 
 /* page d'un rendez-vous */
 .d-hero{background:var(--bord);color:var(--cpeche);padding:20px 0 72px;position:relative;overflow:hidden}
+.d-hero.has-img{background:var(--hi) 100% 50%/auto 105% no-repeat,var(--bord)}
+.d-hero.has-img .circle{display:none}
+@media (max-width:760px){.d-hero.has-img{background:var(--hi) 100% 100%/auto 66% no-repeat,var(--bord);padding-bottom:150px}}
 .d-hero .circle{position:absolute;right:-140px;top:-80px;width:440px;height:440px;border-radius:50%;background:var(--vin)}
 .d-hero .inner{position:relative}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:500;text-decoration:none}
@@ -220,12 +223,13 @@ footer p{font-size:14px}
 .st2{grid-column:10/13;grid-row:9/11;justify-self:end;font:400 clamp(32px,4vw,52px)/1 var(--pi);color:var(--vin);transform:rotate(-5deg)}
 .st3{grid-column:4/7;grid-row:10;background:var(--poud);color:var(--bord);border-radius:999px;padding:9px 16px;font:600 11px var(--dm);letter-spacing:.14em;text-transform:uppercase;transform:rotate(2deg)}
 @media (max-width:760px){
-  .board{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto;gap:22px 16px}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:22px 16px}
   .mt{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
   .mt-a{grid-column:1/3!important;aspect-ratio:4/3.4}
   .mt-e{grid-column:1/3!important;aspect-ratio:5/4}
   .mt-d{aspect-ratio:1/1;align-self:start}
   .mt-g,.mt-h{margin-top:10px}
+  .mt-h{aspect-ratio:1/1}
   .mt-a{order:1}.mt-c{order:2}.mt-b{order:3}.mt-e{order:4}.mt-g{order:5}.mt-d{order:6}.mt-h{order:7}.mt-f{order:8}.st{order:9}
   .st{grid-column:1/3!important;grid-row:auto!important}
   .st2{font-size:52px}
@@ -245,7 +249,7 @@ footer p{font-size:14px}
   .ev,.ev.first.has-img{grid-template-columns:1fr;padding:22px}
   .ev .ev-img{order:-1;max-width:340px;margin:0 auto 6px}
   .nav ul .hide-m{display:none}
-  .hero .bgimg{background:linear-gradient(180deg,rgba(83,31,40,.82) 0,rgba(83,31,40,.62) 100%),url('img/party.jpg') 50% 30%/cover no-repeat}
+  .hero .bgimg{background:linear-gradient(180deg,rgba(83,31,40,.82) 0,rgba(83,31,40,.62) 100%),url('img/on-air-hero.jpg') 75% 50%/cover no-repeat}
 }
 @media (max-width:520px){ .grid4{grid-template-columns:1fr} .hero{padding-bottom:72px} .info div{grid-template-columns:1fr;gap:2px} .f .two{grid-template-columns:1fr} }
 </style>
@@ -429,15 +433,15 @@ var EVENTS = [
     inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
     outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
     price:'30 €',
-    mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
+    heroImg:'on-air-hero.jpg', mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
       tiles:[
         ['a','cult-magazines.jpg','Mains aux bijoux et manucures sur de vieux magazines posés sur une table'],
         ['c','cult-cassettes.jpg','Mur de cassettes audio colorées éclairées au néon'],
-        ['e','cult-ipods.jpg','Baladeurs MP3 géantes colorés alignés contre un mur de posters'],
+        ['e','cult-ipods.jpg','Baladeurs MP3 géants colorés alignés contre un mur de posters'],
         ['b','cult-sounds.jpg','Une femme épingle des notes sur une carte de l’Afrique : Sounds from home'],
-        ['d','cult-wmp.jpg','Capture d’un lecteur multimédia des années 2000'],
-        ['g','mood-flatlay.jpg','Flat lay années 2000 : appareil photo, flip phone, CD et magazine'],
-        ['h','mood-easter.jpg','Table de brunch gourmande : viennoiseries, burrata, jus d’orange'],
+        ['g','cult-mylife.jpg','Affiche : un vieux poste de télévision entouré de cassettes vidéo, My Life on MTV'],
+        ['d','cult-trace.jpg','Logo Trace Africa : We love African music'],
+        ['h','cult-wmp.jpg','Capture d’un lecteur multimédia des années 2000'],
         ['f','mood-brunch.jpg','Brunch : gaufre, œufs, avocat et matcha']
       ] } },
   { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Brunch', who:'', mystery:true, whoLine:'avec une invitée surprise',
@@ -704,7 +708,7 @@ var SOCIALS = [
     var notes = '<div class="notes">' +
       (ev.filmed ? '<p>Cet événement est filmé. N\'hésitez pas à nous notifier si vous ne souhaitez pas apparaître : ' + CONTACT.insta + ' sur Instagram ou ' + CONTACT.email + '.</p>' : '') +
       '<p>Annulation possible jusqu\'à 48 h avant l\'événement. Passé ce délai, aucun remboursement.</p></div>';
-    return '<div class="d-hero"><div class="circle" aria-hidden="true"></div><div class="wrap inner">' +
+    return '<div class="d-hero' + (ev.heroImg ? ' has-img' : '') + '"' + (ev.heroImg ? ' style="--hi:url(\'img/' + ev.heroImg + '\')"' : '') + '><div class="circle" aria-hidden="true"></div><div class="wrap inner">' +
       '<a class="back" href="#rendez-vous">← Tous les rendez-vous</a>' +
       '<p class="label">' + (ev.label || ((ev.who ? 'Collaboration · ' : '') + ev.kind)) + '</p>' +
       '<h1>' + title + '</h1><p class="evname">' + (ev.sub || ev.name) + '</p></div></div>' +

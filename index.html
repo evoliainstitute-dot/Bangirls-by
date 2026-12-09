@@ -281,7 +281,8 @@ footer p{font-size:14px}
       <h1 style="margin-top:24px">Les rendez-vous<br>du dimanche<span class="accent">entre filles</span></h1>
       <p class="lead">Brunchs, ateliers créatifs, karaoké, DJ sets, soirées à thème et rencontres : des moments variés entre femmes, pour se retrouver, partager et s’amuser. Choisis le tien, réserve et paie en ligne.</p>
       <div class="cta">
-        <a class="btn btn-light" href="#rendez-vous">Voir tous les rendez-vous</a>
+        <a class="btn btn-light" href="#/20-decembre">Découvrir Culture On Air</a>
+        <a class="btn btn-ghost" href="#rendez-vous">Voir tous les rendez-vous</a>
       </div>
     </div>
   </div>
@@ -434,7 +435,7 @@ var EVENTS = [
     inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
     outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
     price:'30 €',
-    heroImg:'on-air-hero.jpg', mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
+    heroImg:'on-air-hero.jpg', first:true, cardImg:'img/save-the-date-onair.jpg', cardAlt:'Save the date : Bangirls x Nara, Culture On Air, dimanche 20 décembre de 13 h à 16 h', mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
       tiles:[
         ['a','cult-magazines.jpg','Mains aux bijoux et manucures sur de vieux magazines posés sur une table'],
         ['c','cult-cassettes.jpg','Mur de cassettes audio colorées éclairées au néon'],
@@ -500,7 +501,7 @@ var SOCIALS = [
       '<p class="who">' + (ev.whoLine || (ev.who ? 'avec ' + ev.who : 'invitée à annoncer')) + '</p>' +
       '<p class="desc">' + ev.desc + '</p>' +
       (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">' + (ev.cardNote || 'Surprise ✦ réservations bientôt') + '</span></div>' : (ev.closed && !past) ? '<div class="row"><span class="btn off" style="opacity:1;color:#FAF3EC;border-color:rgba(250,243,236,.55)">Clôturé</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
-      ((ev.cardImg && !ev.closed) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="Save the date : Bangirls x Assia, R&amp;B Nostalgia Brunch Party, dimanche 6 décembre de 13 h à 17 h" loading="lazy"></a></figure>' : '') +
+      ((ev.cardImg && !ev.closed) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="' + (ev.cardAlt || ev.name) + '" loading="lazy"></a></figure>' : '') +
       '</article>';
   });
   document.getElementById('events').innerHTML = html;

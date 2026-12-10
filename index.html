@@ -52,7 +52,7 @@ header.top{background:var(--bord);color:var(--cpeche)}
 
 /* hero accueil : photo « DJ We Wanna Party » en fond */
 .hero{position:relative;background:var(--bord);color:var(--cpeche);padding:32px 0 96px;overflow:hidden;isolation:isolate}
-.hero .bgimg{position:absolute;inset:0;z-index:-1;background:url('img/on-air-hero.jpg') 100% 50%/auto 100% no-repeat,var(--bord)}
+.hero .bgimg{--hb:url('img/on-air-hero.jpg');position:absolute;inset:0;z-index:-1;background:var(--hb) 100% 50%/auto 100% no-repeat,var(--bord)}
 .hero .inner{position:relative}
 .hero h1{font:900 clamp(40px,8.4vw,88px)/.96 var(--pf);text-transform:uppercase;letter-spacing:-.01em}
 .hero .accent{display:block;font:400 clamp(52px,10vw,112px)/1 var(--pi);color:var(--peche);margin:-4px 0 0 clamp(0px,14vw,200px);text-transform:none;letter-spacing:0}
@@ -82,7 +82,7 @@ h2.title{font:500 clamp(32px,5vw,48px)/1.1 var(--pf)}
 .ev .price{font-size:14px;font-weight:600}
 .ev.first .btn-dark{background:var(--cpeche);color:var(--bord)}
 .ev.first .btn-dark:hover{background:var(--creme)}
-.ev.first.has-img{grid-template-columns:110px 1fr minmax(250px,320px)}
+.ev.has-img{grid-template-columns:110px 1fr minmax(250px,320px)}
 .ev .ev-img{margin:0;display:flex;align-items:center;justify-content:center}
 .ev .ev-img img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 
@@ -246,11 +246,11 @@ footer p{font-size:14px}
   .vids{justify-content:center!important}
   .vids figure{width:min(100%,300px)}
   .story .side{position:static}
-  .ev,.ev.first.has-img{grid-template-columns:1fr;padding:22px}
+  .ev,.ev.has-img{grid-template-columns:1fr;padding:22px}
   .ev .ev-img{order:-1;max-width:340px;margin:0 auto 6px}
   .nav ul .hide-m{display:none}
   .hero{padding-bottom:210px}
-  .hero .bgimg{background:url('img/on-air-hero.jpg') 100% 100%/auto 46% no-repeat,var(--bord)}
+  .hero .bgimg{background:var(--hb) 100% 100%/auto 46% no-repeat,var(--bord)}
 }
 @media (max-width:520px){ .grid4{grid-template-columns:1fr} .hero{padding-bottom:210px} .info div{grid-template-columns:1fr;gap:2px} .f .two{grid-template-columns:1fr} }
 </style>
@@ -281,7 +281,7 @@ footer p{font-size:14px}
       <h1 style="margin-top:24px">Les rendez-vous<br>du dimanche<span class="accent">entre filles</span></h1>
       <p class="lead">Brunchs, ateliers créatifs, karaoké, DJ sets, soirées à thème et rencontres : des moments variés entre femmes, pour se retrouver, partager et s’amuser. Choisis le tien, réserve et paie en ligne.</p>
       <div class="cta">
-        <a class="btn btn-light" href="#/20-decembre">Réserver Culture On Air · 30 €</a>
+        <a class="btn btn-light" id="heroCta" href="#/20-decembre">Réserver Culture On Air · 30 €</a>
         <a class="btn btn-ghost" href="#rendez-vous">Voir tous les rendez-vous</a>
       </div>
     </div>
@@ -433,7 +433,7 @@ var EVENTS = [
     inc:['Un brunch gourmand et convivial chez BANGERS','Des jeux pour briser la glace et faire connaissance','La constitution de quatre équipes','Des quiz autour de la culture générale, des cultures africaines et internationales','Des blind tests musicaux et des challenges pop culture','Des débats ludiques et des échanges spontanés','Une grande finale pour départager les équipes','Un moment de partage, de divertissement et de nouvelles rencontres'],
     outro:'D’habitude, je vous raconte. Cette fois, c’est vous qui jouez.',
     price:'30 €',
-    heroImg:'on-air-hero.jpg', first:true, cardImg:'img/save-the-date-onair.jpg', cardAlt:'Save the date : Bangirls x Nara, Culture On Air, dimanche 20 décembre de 14 h à 17 h', mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
+    heroImg:'on-air-hero.jpg', cardImg:'img/save-the-date-onair.jpg', cardAlt:'Save the date : Bangirls x Nara, Culture On Air, dimanche 20 décembre de 14 h à 17 h', mood:true, moodCfg:{ label:'Le mood du plateau', head:'Culture <span>On Air</span>', intro:'Quiz, blind tests, pop culture et fous rires : l’ambiance d’une émission des années 2000, version brunch entre filles.', st1:'Quiz · Blind test', st2:'On air ✦', st3:'20 filles · 4 équipes · 1 émission',
       tiles:[
         ['a','cult-magazines.jpg','Mains aux bijoux et manucures sur de vieux magazines posés sur une table'],
         ['c','cult-cassettes.jpg','Mur de cassettes audio colorées éclairées au néon'],
@@ -444,18 +444,32 @@ var EVENTS = [
         ['h','cult-wmp.jpg','Capture d’un lecteur multimédia des années 2000'],
         ['f','mood-brunch.jpg','Brunch : gaufre, œufs, avocat et matcha']
       ] } },
-  { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Brunch', who:'', mystery:true, whoLine:'avec une invitée surprise',
-    title:'Girls Talk Brunch', label:'Invitée surprise · Brunch', sub:'Le nom sera dévoilé bientôt ✦',
-    desc:'Brunch, échanges et témoignages avec une invitée surprise.',
-    about:['Et si on prenait le temps de se retrouver, de discuter et d’aborder les sujets dont on ne parle pas toujours suffisamment ?',
-      'Le dimanche 27 décembre, BANGERS vous donne rendez-vous pour un Girls Talk Brunch, une rencontre placée sous le signe de l’échange, de l’inspiration et du partage.',
-      'Pour cette édition, nous aurons le plaisir d’accueillir une invitée surprise, dont le nom sera dévoilé très bientôt, qui viendra partager son expérience et échanger avec les participantes autour d’une thématique particulière.',
-      'L’objectif ? Créer un véritable espace de discussion où chacune peut écouter, apprendre, poser ses questions et, si elle le souhaite, partager son propre vécu.',
-      'Ici, la parole est libre et les échanges se font dans un cadre bienveillant, sans jugement. Parce que derrière chaque femme, il y a un parcours, des expériences, des réussites, des doutes et des histoires qui méritent d’être entendues.',
-      'Que tu viennes seule ou accompagnée, tu trouveras ta place autour de la table !'],
-    inc:['Un brunch convivial chez BANGERS','Une invitée surprise pour partager son expérience','Une thématique abordée autour d’un échange ouvert','Des témoignages et des discussions sans filtre','Un temps de questions-réponses avec les participantes','Un moment de partage, d’écoute et de nouvelles rencontres'],
-    outro:'Un brunch, des conversations qui comptent et des femmes qui se retrouvent. On a hâte de partager ce moment avec vous !',
-    price:'' }
+  { id:'talk', slug:'27-decembre', day:'27', mon:'décembre', long:'Dimanche 27 décembre 2026', time:'13 h – 16 h', end:'2026-12-27T16:00:00+01:00', photos:[], kind:'Brunch', name:'Girls Talk Pink Party', who:'Mariama DSK', theme:'Pink Party · tout en rose', mystery:true, heroBg:'img/pink-hero.jpg',
+    cardImg:'img/save-the-date-pink.jpg', cardAlt:'Save the date : Bangirls x Mariama DSK, Girls Talk Pink Party, dimanche 27 décembre de 13 h à 16 h', cardNote:'30 € · réservations bientôt',
+    bookTitle:'Réservations bientôt', bookNote:'Les réservations ouvrent très bientôt. Rejoins la communauté pour être prévenue en premier.',
+    title:'GIRLS TALK PINK PARTY<br><span class="x">×</span> Mariama DSK', label:'Collaboration BANGIRLS × Mariama DSK · Brunch', sub:'Le brunch tout en rose ✦',
+    desc:'Un brunch tout en rose, des échanges et des confidences : le Girls Talk avec Mariama DSK.',
+    about:['Et si on se retrouvait entre filles, tout en rose, pour parler de tout ce dont on ne parle pas assez ?',
+      'Le dimanche 27 décembre, BANGIRLS s’associe à Mariama DSK, influenceuse, pour vous proposer GIRLS TALK PINK PARTY, un brunch placé sous le signe de l’échange, de la confidence et de la bonne humeur.',
+      'Le temps d’un dimanche, le restaurant BANGERS se met aux couleurs de la fête : du rose partout, et on joue le jeu à fond. Autour de la table, Mariama DSK vient échanger avec les participantes et lancer la discussion.',
+      'L’objectif ? Créer un véritable espace de parole où chacune peut écouter, poser ses questions et, si elle le souhaite, partager son vécu, dans un cadre bienveillant et sans jugement.',
+      'Pas besoin de connaître qui que ce soit pour venir ! Que tu viennes seule ou accompagnée, tu trouveras ta place autour de la table. C’est aussi l’occasion de rencontrer de nouvelles personnes et de repartir avec de belles discussions.',
+      '<b>1 brunch, 1 invitée, 100 % rose.</b>',
+      'Sors ta plus belle touche de rose : ici, la parole est libre et l’ambiance est festive !'],
+    inc:['Un brunch gourmand et convivial chez BANGERS','Une rencontre avec Mariama DSK','Un Girls Talk : des échanges sans filtre et sans jugement','Un temps de questions-réponses avec les participantes','Une ambiance Pink Party, tout en rose','Un moment de partage, d’écoute et de nouvelles rencontres'],
+    outro:'Un brunch, des confidences et beaucoup de rose. On a hâte de vous retrouver !',
+    price:'30 €',
+    mood:true, moodCfg:{ label:'Le mood de la fête', head:'Pink <span>Party</span>', intro:'Du rose partout, des conversations qui comptent et un brunch entre filles : l’ambiance Girls Talk, version Pink Party.', st1:'Girls Talk', st2:'Pink vibes ✦', st3:'Brunch · Talk · 100 % rose',
+      tiles:[
+        ['a','pink-brunch.jpg','Illustration : pile de pancakes au coulis rose, fraise et tasse de latte sur une nappe vichy rose'],
+        ['c','pink-disco.jpg','Illustration : boule à facettes rose et étincelles'],
+        ['e','pink-talk.jpg','Illustration : bulles de discussion roses, Ici la parole est libre, Raconte-moi tout, On en parle ?'],
+        ['b','pink-bow.jpg','Illustration : grand nœud rose, Pink Party, tout en rose'],
+        ['g','pink-lunettes.jpg','Illustration : lunettes de soleil en forme de cœur'],
+        ['d','pink-palette.jpg','Palette de couleurs : rose dragée, rose bonbon, fuchsia, bordeaux, blanc nacré'],
+        ['f','pink-mocktail.jpg','Illustration : cocktail rose pétillant avec une fraise'],
+        ['h','pink-party.jpg','Autocollant : Pink Party en lettres cursives sur fond fuchsia']
+      ] } }
 ];
 /* moments passés : ajoute les photos dans photos:[{src:'img/raclette-1.jpg', alt:'…'}] */
 var MOMENTS = [
@@ -490,19 +504,29 @@ var SOCIALS = [
   /* accueil */
   function renderEvents() {
   var html = '';
-  EVENTS.forEach(function (ev) {
+  var upcoming = EVENTS.filter(function (e) { return !isPast(e); });
+  var featured = upcoming[0] || null;
+  upcoming.concat(EVENTS.filter(function (e) { return isPast(e); })).forEach(function (ev) {
     var past = isPast(ev);
-    html += '<article class="ev' + (ev.first ? ' first' : '') + ((ev.cardImg && !ev.closed) ? ' has-img' : '') + (ev.tba ? ' tba' : '') + '">' +
+    var isFirst = (ev === featured);
+    html += '<article class="ev' + (isFirst ? ' first' : '') + ((ev.cardImg && !ev.closed && !past) ? ' has-img' : '') + (ev.tba ? ' tba' : '') + '">' +
       '<div class="when"><span class="day">' + ev.day + '</span><span class="mon">' + ev.mon + '</span></div>' +
-      '<div><p class="label" style="color:' + (ev.first ? 'var(--poud)' : 'var(--vin)') + '">Dimanche' + (ev.time ? ' · ' + ev.time : '') + ' · ' + ev.kind + '</p>' +
+      '<div><p class="label" style="color:' + (isFirst ? 'var(--poud)' : 'var(--vin)') + '">Dimanche' + (ev.time ? ' · ' + ev.time : '') + ' · ' + ev.kind + '</p>' +
       '<h3 style="margin-top:6px">' + (ev.soon ? ev.name : '<a href="#/' + ev.slug + '">' + ev.name + '</a>') + '</h3>' +
       '<p class="who">' + (ev.whoLine || (ev.who ? 'avec ' + ev.who : 'invitée à annoncer')) + '</p>' +
       '<p class="desc">' + ev.desc + '</p>' +
       (ev.soon ? '<div class="row"><span class="price">Détails à venir</span></div>' : (ev.mystery && !past) ? '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Découvrir</a><span class="price">' + (ev.cardNote || 'Surprise ✦ réservations bientôt') + '</span></div>' : (ev.closed && !past) ? '<div class="row"><span class="btn off" style="opacity:1;color:#FAF3EC;border-color:rgba(250,243,236,.55)">Clôturé</span></div>' : past ? '<div class="row"><span class="btn off">Terminé</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir les photos</a></div>' : isFull(ev) ? '<div class="row"><span class="btn off">Complet</span><a class="btn btn-dark" href="#/' + ev.slug + '">Voir</a></div>' : '<div class="row"><a class="btn btn-dark" href="#/' + ev.slug + '">Voir et réserver</a>' + (ev.price ? '<span class="price">' + ev.price + ' par personne</span>' : '') + '</div>') + '</div>' +
-      ((ev.cardImg && !ev.closed) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="' + (ev.cardAlt || ev.name) + '" loading="lazy"></a></figure>' : '') +
+      ((ev.cardImg && !ev.closed && !past) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="' + (ev.cardAlt || ev.name) + '" loading="lazy"></a></figure>' : '') +
       '</article>';
   });
   document.getElementById('events').innerHTML = html;
+  var hb = document.querySelector('.hero .bgimg');
+  if (hb && featured && featured.heroBg) hb.style.setProperty('--hb', "url('" + featured.heroBg + "')");
+  var cta = document.getElementById('heroCta');
+  if (cta && featured) {
+    cta.href = '#/' + featured.slug;
+    cta.textContent = (featured.mystery && !featured.ticketUrl ? 'Découvrir ' : 'Réserver ') + featured.name + ((featured.price && !(featured.mystery && !featured.ticketUrl)) ? ' · ' + featured.price : '');
+  }
   }
   renderEvents();
 
@@ -697,7 +721,7 @@ var SOCIALS = [
     var collab = ev.who ? '<h2>Une collaboration</h2><div class="collab"><div class="cl-row"><span class="lg" aria-label="BANGIRLS by BANGERS"><b aria-hidden="true">bangirls<i>.</i></b><span class="by" aria-hidden="true">by Bangers</span></span><span class="cl-x" aria-hidden="true">×</span><span class="cl-name">' + ev.who + '</span></div>' + (ev.collabText ? '<p class="cl-t">' + ev.collabText + '</p>' : '') + '</div>' : '';
     var photos = past ? '<h2>Les photos</h2>' + gallery(ev.photos, 'Les photos de cet événement arrivent bientôt.') : '';
     var booking = (ev.mystery && !past)
-      ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr><span class="btn off block" aria-disabled="true">Réservations bientôt</span><p class="fine">' + (ev.bookNote || 'Le nom de l’invitée et l’ouverture des réservations seront dévoilés très bientôt. Rejoins la communauté pour être prévenue en premier.') + '</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>'
+      ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Dimanche' + (ev.time ? ' · ' + ev.time : '') + '</small></div><hr>' + tarifBlock + '<span class="btn off block" aria-disabled="true">Réservations bientôt</span><p class="fine">' + (ev.bookNote || 'Le nom de l’invitée et l’ouverture des réservations seront dévoilés très bientôt. Rejoins la communauté pour être prévenue en premier.') + '</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><hr><p class="fine">' + PLACE.name + ', ' + PLACE.address + '</p></aside>'
       : (ev.closed && !past)
       ? '<aside class="book" id="reserver" aria-label="Réservation"><div class="big">' + ev.day + ' ' + ev.mon + '<small>Rendez-vous clôturé</small></div><hr><span class="btn off block" aria-disabled="true">Clôturé</span><p class="fine">Les réservations pour ce rendez-vous sont clôturées. Rejoins la communauté pour être prévenue des prochains rendez-vous.</p><a class="btn btn-dark block" href="#communaute">Rejoindre la communauté</a><a class="btn btn-dark block" href="#rendez-vous" style="margin-top:10px">Voir les prochains rendez-vous</a></aside>'
       : past

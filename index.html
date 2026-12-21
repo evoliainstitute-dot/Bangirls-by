@@ -559,6 +559,9 @@ var EVENTS = [
 ];
 /* moments passés : ajoute les photos dans photos:[{src:'img/raclette-1.jpg', alt:'…'}] */
 var MOMENTS = [
+  { id:'onair', date:'Dimanche 20 décembre 2026', time:'14 h – 17 h', name:'Culture On Air', who:'Nara',
+    desc:'Un brunch en forme de plateau télé : quiz, blind tests et challenges en équipes, entre femmes, au restaurant BANGERS. En collaboration avec Nara.',
+    photos:[] },
   { id:'raclette', date:'Dimanche 29 novembre 2026', time:'18 h 15 – 21 h', name:'Raclette Party', who:'Sista’hood',
     desc:'Une soirée raclette et jeux, entre femmes, au restaurant BANGERS. Organisée par Sista’hood, en collaboration avec BANGERS.',
     video:'video/retour-sistahood.mp4', poster:'video/retour-sistahood.jpg',
@@ -592,7 +595,7 @@ var SOCIALS = [
   var html = '';
   var upcoming = EVENTS.filter(function (e) { return !isPast(e); });
   var featured = upcoming[0] || null;
-  upcoming.concat(EVENTS.filter(function (e) { return isPast(e); })).forEach(function (ev) {
+  upcoming.forEach(function (ev) {
     var past = isPast(ev);
     var isFirst = (ev === featured);
     html += '<article class="ev' + (isFirst ? ' first' : '') + ((ev.cardImg && !ev.closed && !past) ? ' has-img' : '') + (ev.tba ? ' tba' : '') + '">' +

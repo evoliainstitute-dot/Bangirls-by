@@ -559,7 +559,7 @@ var EVENTS = [
 ];
 /* moments passés : ajoute les photos dans photos:[{src:'img/raclette-1.jpg', alt:'…'}] */
 var MOMENTS = [
-  { id:'onair', date:'Dimanche 20 décembre 2026', time:'14 h – 17 h', name:'Culture On Air', who:'Nara',
+  { id:'onair', date:'Dimanche 20 décembre 2026', time:'14 h – 17 h', name:'Culture On Air', who:'Nara', slug:'20-decembre',
     desc:'Un brunch en forme de plateau télé : quiz, blind tests et challenges en équipes, entre femmes, au restaurant BANGERS. En collaboration avec Nara.',
     photos:[] },
   { id:'raclette', date:'Dimanche 29 novembre 2026', time:'18 h 15 – 21 h', name:'Raclette Party', who:'Sista’hood',
@@ -630,8 +630,8 @@ var SOCIALS = [
   /* moments passés (bas de la page d'accueil) */
   document.getElementById('moments-list').innerHTML = MOMENTS.map(function (m) {
     return '<article class="past"><p class="label" style="color:var(--vin)">' + m.date + (m.time ? ' · ' + m.time : '') + '</p>' +
-      '<div class="' + (m.video ? 'pv' : '') + '"><div><h3>' + m.name + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
-      '<p class="t">' + m.desc + '</p></div>' +
+      '<div class="' + (m.video ? 'pv' : '') + '"><div><h3>' + (m.slug ? '<a href="#/' + m.slug + '">' + m.name + '</a>' : m.name) + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
+      '<p class="t">' + m.desc + '</p>' + (m.slug ? '<div class="row" style="margin-top:16px"><a class="btn btn-dark" href="#/' + m.slug + '">Revoir l’événement</a></div>' : '') + '</div>' +
       (m.video && safeVid(m.video) ? '<figure><video controls playsinline preload="metadata"' + (safeVid(m.poster || '') ? ' poster="' + safeVid(m.poster) + '"' : '') + ' aria-label="Retour en images : ' + esc(m.name) + '"><source src="' + safeVid(m.video) + '" type="video/mp4"></video></figure>' : '') + '</div>' +
       gallery(m.photos, 'Les photos de la soirée arrivent bientôt.') + '</article>';
   }).join('');

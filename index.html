@@ -174,6 +174,8 @@ h2.title{font:500 clamp(32px,5vw,48px)/1.1 var(--pf)}
 @media (max-width:760px){.past .pv{grid-template-columns:1fr}.past .pv figure{width:min(100%,280px);margin:0 auto}}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:22px}
 .gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.rv-video{margin:22px 0 0;max-width:340px}
+.rv-video video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#531F28;display:block;box-shadow:0 10px 30px rgba(83,31,40,.25)}
 .gal-empty{margin-top:22px;border:2px dashed var(--poud);border-radius:20px;padding:22px;font-size:15px;color:var(--vin)}
 
 .band-poud{background:var(--poud);color:var(--bord)}
@@ -559,12 +561,12 @@ var EVENTS = [
 ];
 /* moments passés : ajoute les photos dans photos:[{src:'img/raclette-1.jpg', alt:'…'}] */
 var MOMENTS = [
-  { id:'onair', date:'Dimanche 20 décembre 2026', time:'14 h – 17 h', name:'Culture On Air', who:'Nara', slug:'20-decembre',
+  { id:'onair', date:'Dimanche 20 décembre 2026', time:'14 h – 17 h', name:'Culture On Air', who:'Nara',
     desc:'Un brunch en forme de plateau télé : quiz, blind tests et challenges en équipes, entre femmes, au restaurant BANGERS. En collaboration avec Nara.',
     photos:[] },
   { id:'raclette', date:'Dimanche 29 novembre 2026', time:'18 h 15 – 21 h', name:'Raclette Party', who:'Sista’hood',
     desc:'Une soirée raclette et jeux, entre femmes, au restaurant BANGERS. Organisée par Sista’hood, en collaboration avec BANGERS.',
-    video:'video/retour-sistahood.mp4', poster:'video/retour-sistahood.jpg',
+    video:'video/retour-raclette.mp4', poster:'video/retour-raclette.jpg',
     photos:[{src:'img/raclette-1.jpg', alt:'La grande table raclette au restaurant BANGERS'}, {src:'img/raclette-2.jpg', alt:'Les invitées autour de la raclette, sous le néon Trust me it’s Bangers'}, {src:'img/raclette-3.jpg', alt:'Le restaurant BANGERS pendant la soirée raclette'}] }
 ];
 var COMMUNITY = { url: 'https://chat.whatsapp.com/Ko5VVZHOR3kGyXXB7emGWw' };
@@ -630,10 +632,9 @@ var SOCIALS = [
   /* moments passés (bas de la page d'accueil) */
   document.getElementById('moments-list').innerHTML = MOMENTS.map(function (m) {
     return '<article class="past"><p class="label" style="color:var(--vin)">' + m.date + (m.time ? ' · ' + m.time : '') + '</p>' +
-      '<div class="' + (m.video ? 'pv' : '') + '"><div><h3>' + (m.slug ? '<a href="#/' + m.slug + '">' + m.name + '</a>' : m.name) + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
-      '<p class="t">' + m.desc + '</p>' + (m.slug ? '<div class="row" style="margin-top:16px"><a class="btn btn-dark" href="#/' + m.slug + '">Revoir l’événement</a></div>' : '') + '</div>' +
-      (m.video && safeVid(m.video) ? '<figure><video controls playsinline preload="metadata"' + (safeVid(m.poster || '') ? ' poster="' + safeVid(m.poster) + '"' : '') + ' aria-label="Retour en images : ' + esc(m.name) + '"><source src="' + safeVid(m.video) + '" type="video/mp4"></video></figure>' : '') + '</div>' +
-      gallery(m.photos, 'Les photos de la soirée arrivent bientôt.') + '</article>';
+      '<h3>' + m.name + '</h3>' + (m.who ? '<p class="pd">avec ' + m.who + '</p>' : '') +
+      '<p class="t">' + m.desc + '</p>' +
+      '<div class="row" style="margin-top:18px"><a class="btn btn-dark" href="#/revoir/' + m.id + '">Revoir l’événement</a></div></article>';
   }).join('');
 
   /* réseaux sociaux (pied de page) */
@@ -846,6 +847,25 @@ var SOCIALS = [
       '</div></div><div class="others"><p class="label" style="color:var(--vin)">Les autres rendez-vous</p><div class="chips">' + others + '</div></div></div>';
   }
 
+  function findMoment(id) { for (var i = 0; i < MOMENTS.length; i++) { if (MOMENTS[i].id === id) { return MOMENTS[i]; } } return null; }
+  function momentPage(m) {
+    var title = m.who ? 'BANGIRLS <span class="x">x</span> ' + m.who : m.name;
+    var vid = (m.video && safeVid(m.video)) ? '<h2>La vidéo</h2><figure class="rv-video"><video controls playsinline preload="metadata"' + (safeVid(m.poster || '') ? ' poster="' + safeVid(m.poster) + '"' : '') + ' aria-label="Retour en images : ' + esc(m.name) + '"><source src="' + safeVid(m.video) + '" type="video/mp4"></video></figure>' : '';
+    var next = EVENTS.filter(function (e) { return !isPast(e) && !e.soon; }).map(function (e) {
+      return '<a class="chip" href="#/' + e.slug + '">' + e.day + ' ' + e.mon + ' · ' + e.name + '</a>';
+    }).join('');
+    return '<div class="d-hero"><div class="circle" aria-hidden="true"></div><div class="wrap inner">' +
+      '<a class="back" href="#moments">← Déjà vécu ensemble</a>' +
+      '<p class="label">Revoir l’événement · ' + m.date + '</p>' +
+      '<h1>' + title + '</h1><p class="evname">' + m.name + '</p></div></div>' +
+      '<div class="wrap"><div class="d-main"><div class="d-col">' +
+      '<h2>Le souvenir</h2><p style="max-width:620px;font-size:18px">' + m.desc + '</p>' +
+      vid +
+      '<h2>Les photos</h2>' + gallery(m.photos, 'Les photos de cet événement arrivent bientôt.') +
+      '<h2>Rendez-vous suivants</h2><div class="chips">' + next + '</div>' +
+      '</div></div></div>';
+  }
+
   function reviewPage() {
     var ok = '<option value="5">5 · Adorable</option><option value="4">4 · Très bien</option><option value="3">3 · Bien</option><option value="2">2 · Moyen</option><option value="1">1 · Décevant</option>';
     return '<div class="wrap" style="padding:36px 24px 70px;max-width:640px"><a class="back" href="#rendez-vous">← Retour au site</a>' +
@@ -901,17 +921,26 @@ var SOCIALS = [
     if (h === '#/notre-histoire') {
       home.hidden = true; det.hidden = true; story.hidden = false;
       document.title = 'The story behind BANGIRLS · BANGIRLS by BANGERS';
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
     if (h === '#/avis') {
       story.hidden = true; home.hidden = true; det.hidden = false;
       det.innerHTML = reviewPage(); bindReview();
       document.title = 'Ton avis · BANGIRLS by BANGERS';
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
     story.hidden = true;
+    var rv = h.match(/^#\/revoir\/(.+)$/);
+    var mo = rv ? findMoment(rv[1]) : null;
+    if (mo) {
+      det.innerHTML = momentPage(mo);
+      home.hidden = true; det.hidden = false;
+      document.title = mo.name + ' · BANGIRLS by BANGERS';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
     var m = h.match(/^#\/(.+)$/);
     var ev = m ? find(m[1]) : null;
     if (ev) {
@@ -919,7 +948,7 @@ var SOCIALS = [
       bindForm(ev);
       home.hidden = true; det.hidden = false;
       document.title = ev.who ? 'BANGIRLS x ' + ev.who + ' · ' + ev.name.replace(/&amp;/g, '&') : ev.name;
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     } else {
       det.hidden = true; home.hidden = false;
       document.title = 'BANGIRLS by BANGERS';

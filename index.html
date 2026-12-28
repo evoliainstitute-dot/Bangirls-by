@@ -505,32 +505,6 @@ var EVENTS = [
         ['h','cult-wmp.jpg','Capture d’un lecteur multimédia des années 2000'],
         ['f','mood-brunch.jpg','Brunch : gaufre, œufs, avocat et matcha']
       ] } }
-  ,{ id:'gatsby', slug:'31-decembre', skin:'gatsby', weekday:'Jeudi', day:'31', mon:'décembre', long:'Jeudi 31 décembre 2026', time:'20 h – 2 h', end:'2027-01-01T02:00:00+01:00', photos:[], kind:'Soirée', name:'Soirée Gatsby 2027', theme:'Gatsby chic : noir, bordeaux, perles, plumes et touches léopard', capacity:'30 places · soirée 100 % femmes',
-    ticketUrl:'https://buy.stripe.com/5kQfZha9J9Jtede7HX7g401',
-    ticketNote:'Paiement en ligne sécurisé. 30 places seulement. Annulation possible jusqu’à 48 h avant l’événement.',
-    whoLine:'Collab Hera × BANGIRLS', cardNote:'70 € · réservations bientôt',
-    bookTitle:'Réservations bientôt', bookNote:'Les réservations ouvrent très bientôt, 30 places seulement. Rejoins la communauté pour être prévenue en premier.',
-    title:'SOIRÉE GATSBY <span class="x">2027</span>', label:'Hera × BANGIRLS · Soirée immersive 100 % femmes', sub:'La dernière nuit de 2026 ✦',
-    desc:'Une soirée immersive Hera × BANGIRLS pour la dernière nuit de 2026 : chanter, danser et faire la fête entre femmes qui ne se connaissent pas encore. Soirée 100 % femmes. Buffet et cocktails inclus, DJ, animations, ambiance de folie.',
-    about:['Les années folles ont rendez-vous avec la dernière nuit de 2026. Une soirée immersive, imaginée en collaboration par Hera × BANGIRLS.',
-      'Velours bordeaux, perles, bougies et éclats de léopard : BANGERS se transforme le temps d’une soirée en décor des années folles. On entre, on découvre l’ambiance, et très vite on ne sait plus qui connaît qui.',
-      'Ici, on vient comme on est, même sans connaître personne. On chante à tue-tête, on danse jusqu’au bout de la nuit, on rit, on trinque avec des femmes qu’on ne connaissait pas il y a une heure et qui seront peut-être vos nouvelles copines. Animations, photobooth, mur de vœux : tout est pensé pour que l’ambiance soit folle dès le premier verre.',
-      'Et à minuit, coupe en main, on fait ensemble le vœu de 2027.',
-      '<b>Dress code : Gatsby chic.</b> Noir, bordeaux, perles et plumes.'],
-    inc:['Buffet et cocktails inclus','DJ et ambiance','Soirée immersive','Animations','Mur de vœux pour 2027','Photobooth','Compte à rebours en coupe'],
-    outro:'<b>Soirée 100 % femmes.</b> Places limitées.',
-    price:'70 €',
-    mood:true, moodCfg:{ label:'Le mood de la soirée', head:'Gatsby <span>2027</span>', intro:'Velours, perles, bougies et éclats de léopard : l’ambiance de la dernière nuit de l’année.', st1:'Gatsby chic', st2:'Cheers 2027 ✦', st3:'Velours · Perles · Bougies',
-      tiles:[
-        ['a','gatsby-perles.jpg','Tour de coupes garnie de perles et de longs rangs de perles'],
-        ['c','gatsby-bougies.jpg','Table à la lueur des bougies, roses et verres en cristal'],
-        ['e','gatsby-voiture.jpg','Intérieur d’une voiture de collection rouge, volant ancien'],
-        ['b','gatsby-gants.jpg','Gant noir tenant des rangs de perles sur du velours rouge'],
-        ['g','gatsby-verres.jpg','Verres à vin renversés sur une nappe rouge'],
-        ['d','gatsby-leopard.jpg','Polaroids posés sur une nappe léopard à la lumière d’une bougie rouge'],
-        ['f','gatsby-dorures.jpg','Architecture dorée et sculptée, ambiance baroque'],
-        ['h','gatsby-collier.jpg','Collier de perles sur une robe de velours noir']
-      ] } }
 ];
 /* moments passés : ajoute les photos dans photos:[{src:'img/raclette-1.jpg', alt:'…'}] */
 var MOMENTS = [
@@ -583,6 +557,7 @@ var SOCIALS = [
       ((ev.cardImg && !ev.closed && !past) ? '<figure class="ev-img"><a href="#/' + ev.slug + '"><img src="' + ev.cardImg + '" alt="' + (ev.cardAlt || ev.name) + '" loading="lazy"></a></figure>' : '') +
       '</article>';
   });
+  if (!html) { html = '<article class="past"><p class="label" style="color:var(--vin)">Prochainement</p><h3>Les prochains rendez-vous arrivent très vite</h3><p class="t">Rejoins la communauté pour être prévenue en premier dès que les réservations ouvrent.</p><div class="row" style="margin-top:18px"><a class="btn btn-dark" href="' + safeUrl(COMMUNITY.url) + '" target="_blank" rel="noopener">Rejoindre la communauté</a></div></article>'; }
   document.getElementById('events').innerHTML = html;
   var gat = EVENTS.filter(function (e) { return e.skin === 'gatsby' && !isPast(e); })[0] || null;
   var hg = document.getElementById('hero-g'), hd = document.getElementById('hero-def'), gb = document.getElementById('gbar');
@@ -595,6 +570,7 @@ var SOCIALS = [
   var hb = document.querySelector('.hero .bgimg');
   if (hb && featured && featured.heroBg) hb.style.setProperty('--hb', "url('" + featured.heroBg + "')");
   var cta = document.getElementById('heroCta');
+  if (cta && !featured) { cta.href = safeUrl(COMMUNITY.url); cta.target = '_blank'; cta.rel = 'noopener'; cta.textContent = 'Rejoindre la communauté'; }
   if (cta && featured) {
     cta.href = '#/' + featured.slug;
     cta.textContent = (featured.mystery && !featured.ticketUrl ? 'Découvrir ' : 'Réserver ') + featured.name + ((featured.price && !(featured.mystery && !featured.ticketUrl)) ? ' · ' + featured.price : '');
@@ -947,6 +923,8 @@ var SOCIALS = [
 (function () {
   var SRC = 'audio/gatsby.mp3', a = document.getElementById('bgm'), b = document.getElementById('mus');
   if (!a || !b) { return; }
+  var hgEl = document.getElementById('hero-g');
+  if (!hgEl || hgEl.hidden) { return; }
   var KEY = 'bgm-off';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }

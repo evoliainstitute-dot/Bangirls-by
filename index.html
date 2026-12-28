@@ -506,6 +506,8 @@ var EVENTS = [
         ['f','mood-brunch.jpg','Brunch : gaufre, œufs, avocat et matcha']
       ] } },
   { id:'raclette10', slug:'10-janvier', day:'10', mon:'janvier', long:'Dimanche 10 janvier 2027', time:'14 h – 17 h', end:'2027-01-10T17:00:00+01:00', photos:[], kind:'Raclette party', name:'Raclette Party', who:'N’side Moments',
+    heroImg:'raclette-hero.jpg', heroBg:'img/raclette-hero.jpg', cardImg:'img/raclette-card.jpg', cardAlt:'Raclette party BANGIRLS × N’side Moments : planche de charcuterie, pommes de terre et salades sur une table rouge',
+    teaser:{ title:'La raclette de novembre en images', photos:[{src:'img/raclette-card.jpg', alt:'Planche de charcuterie et assiettes de raclette'}, {src:'img/raclette-2.jpg', alt:'Les invitées autour de la raclette, sous le néon Trust me it’s Bangers'}, {src:'img/raclette-3.jpg', alt:'Le restaurant BANGERS pendant la soirée raclette'}] },
     mystery:true, price:'26,90 €', cardNote:'26,90 € · réservations bientôt',
     bookTitle:'Réservations bientôt', bookNote:'Les réservations ouvrent très bientôt. Rejoins la communauté pour être prévenue en premier.',
     title:'RACLETTE PARTY <span class="x">×</span> N’side Moments', label:'Collaboration BANGIRLS × N’side Moments · Raclette party', sub:'Raclette Party',
@@ -516,6 +518,8 @@ var EVENTS = [
     inc:['Une raclette gourmande chez BANGERS','Des jeux pour faire connaissance','Une ambiance chaleureuse, entre femmes']
   },
   { id:'raclette24', slug:'24-janvier', day:'24', mon:'janvier', long:'Dimanche 24 janvier 2027', end:'2027-01-24T23:59:00+01:00', photos:[], kind:'Raclette party', name:'Raclette Party', who:'N’side Moments',
+    heroImg:'raclette-hero.jpg', heroBg:'img/raclette-hero.jpg', cardImg:'img/raclette-card.jpg', cardAlt:'Raclette party BANGIRLS × N’side Moments : planche de charcuterie, pommes de terre et salades sur une table rouge',
+    teaser:{ title:'La raclette de novembre en images', photos:[{src:'img/raclette-card.jpg', alt:'Planche de charcuterie et assiettes de raclette'}, {src:'img/raclette-2.jpg', alt:'Les invitées autour de la raclette, sous le néon Trust me it’s Bangers'}, {src:'img/raclette-3.jpg', alt:'Le restaurant BANGERS pendant la soirée raclette'}] },
     mystery:true, price:'26,90 €', cardNote:'26,90 € · réservations bientôt',
     bookTitle:'Réservations bientôt', bookNote:'Les réservations ouvrent très bientôt. Rejoins la communauté pour être prévenue en premier.',
     title:'RACLETTE PARTY <span class="x">×</span> N’side Moments', label:'Collaboration BANGIRLS × N’side Moments · Raclette party', sub:'Raclette Party',
@@ -805,6 +809,7 @@ var SOCIALS = [
       '<h1>' + title + '</h1><p class="evname">' + (ev.sub || ev.name) + '</p></div></div>' +
       mood + '<div class="wrap"><div class="d-main"><div class="d-col">' +
       '<h2>' + (ev.aboutTitle || 'Description') + '</h2>' + paras + (ev.outro ? '<p style="max-width:620px;font-size:18px;font-weight:600">' + ev.outro + '</p>' : '') +
+      (ev.teaser ? '<h2>' + ev.teaser.title + '</h2>' + gallery(ev.teaser.photos) : '') +
       '<h2>' + (ev.incTitle || 'Au programme') + '</h2><ul class="inc">' + inc + '</ul>' +
       collab +
       '<h2>Infos pratiques</h2><dl class="info" style="margin:0">' +
